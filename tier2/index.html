@@ -413,6 +413,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,s
   #wsBox .ws:not(.nolodi) .locked{font-size:13.5px}#wsBox .ws:not(.nolodi) .inp input{font-size:14px}#wsBox .ws:not(.nolodi) .inp>span{padding-left:4px;font-size:13px}
   #wsBox .ws:not(.nolodi) td:nth-child(4){font-size:13px}#wsBox .ws:not(.nolodi) .lodibtn{padding:0 5px;font-size:11.5px}}
 .lodinote{margin:10px 0 0}
+.ws tr.curmiss>td{background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.ws tr.curmiss .inp{border-color:var(--accent)}
+.ws .tg.red{color:var(--accent);font-weight:700}
 .pre98{gap:8px;padding:14px;margin-top:12px}
 .pre98 p{font-size:16px}
 .wsbox tr.adjr td{border-top:0;padding-top:0;font-size:13px;color:var(--muted);white-space:nowrap;text-align:right}
@@ -685,14 +688,14 @@ body.has-pbar .app{padding-bottom:110px}
 <main class="view" id="v-home" data-title="FDNY Tier 2 Pension">
   <div class="hometop"><a class="backbtn homeback" href="/"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><img class="pig" src="/apple-touch-icon.png?v=3" alt="" width="24" height="24">Home</a>
     <details class="news">
-      <summary>Version <b>3.57</b> <span class="lfull">(click for updates)</span><span class="lshort">(updates)</span></summary>
+      <summary>Version <b>3.58</b> <span class="lfull">(click for updates)</span><span class="lshort">(updates)</span></summary>
       <div class="newsbody">
       <ul>
+        <li><time datetime="2026-11-29">11/29/26:</time> Fixed: After an import, the current year now shows in red until you type it in, and changing your dates resets the retirement slider.</li>
         <li><time datetime="2026-11-26">11/26/26:</time> Added an “After you retire” section to the Pension basics questions.</li>
         <li><time datetime="2026-11-22">11/22/26:</time> Added an option to hide the longevity bonus. The longevity bonus is shown by default and is calculated off a rank’s base pay. The law hasn’t said what number it will be based on, and it might be higher in the future.</li>
         <li><time datetime="2026-11-18">11/18/26:</time> Introduced the piggy bank icon. iPhone app coming soon.</li>
         <li><time datetime="2026-11-18">11/18/26:</time> A Tier 3 disabled retirement (3/4s) now explains that it does not get escalation, even with 23+ years.</li>
-        <li><time datetime="2026-11-16">11/16/26:</time> Fixed: Your first VSF payment now accurately reflects the prorated amount based on your retirement date.</li>
       </ul>
       <p class="newsmore"><a href="/updates/">See older updates</a></p>
       <p class="newsask">Notice something that needs to be fixed? <a href="/suggest/">Submit a request here</a></p>
@@ -749,7 +752,7 @@ body.has-pbar .app{padding-bottom:110px}
 
 <!-- ===================== BASICS ===================== -->
 <main class="view" id="v-basics" data-title="Pension basics · FDNY Tier 2" hidden>
-  <div class="topbar"><a class="backbtn tierhome" href="#home"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><img class="pig" src="/apple-touch-icon.png?v=3" alt="" width="24" height="24">Tier 2 home</a><a class="ver" href="/updates/">Version <b>3.57</b> (click for updates)</a></div>
+  <div class="topbar"><a class="backbtn tierhome" href="#home"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><img class="pig" src="/apple-touch-icon.png?v=3" alt="" width="24" height="24">Tier 2 home</a><a class="ver" href="/updates/">Version <b>3.58</b> (click for updates)</a></div>
   <div class="vhead"><h1>Pension basics <span class="tierb" style="--c:var(--steel)">Tier 2</span></h1></div>
 
   <ul class="keys">
@@ -951,7 +954,7 @@ body.has-pbar .app{padding-bottom:110px}
 
 <!-- ===================== BILLS ===================== -->
 <main class="view" id="v-bills" data-title="Bills in Albany · FDNY Tier 2" hidden>
-  <div class="topbar"><a class="backbtn tierhome" href="#home"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><img class="pig" src="/apple-touch-icon.png?v=3" alt="" width="24" height="24">Tier 2 home</a><a class="ver" href="/updates/">Version <b>3.57</b> (click for updates)</a></div>
+  <div class="topbar"><a class="backbtn tierhome" href="#home"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><img class="pig" src="/apple-touch-icon.png?v=3" alt="" width="24" height="24">Tier 2 home</a><a class="ver" href="/updates/">Version <b>3.58</b> (click for updates)</a></div>
   <div class="vhead"><h1>Bills in Albany affecting <span class="tiert" style="--c:var(--steel)">Tier 2</span></h1><p class="hint checked">Status last checked Nov. 12, 2026.</p>
     <p class="session">Current session: <b>2025 and 2026</b>. Any bill not signed into law by Dec. 31, 2026 dies and has to start over in 2027.</p>
     <details class="howlaw"><summary>How does a bill actually become law?</summary><div class="hl"><ol><li><b>A bill is introduced.</b> A senator and an Assembly member each put in their own version, which is why most bills have an S number and an A number.</li><li><b>It goes to committee.</b> Pension bills go to the Senate Civil Service and Pensions Committee and the Assembly Governmental Employees Committee, and each one needs a cost estimate from the City’s actuary. Most bills never get past this step.</li><li><b>The committee votes.</b> If it passes, it usually moves on to Finance in the Senate or Ways and Means in the Assembly, then to Rules. Leadership in each house decides which bills get a floor vote.</li><li><b>The Senate and the Assembly both pass it, with the same wording.</b> If one side changes the bill, the other side has to pass the changed version. That’s what the A or B at the end of a bill number means.</li><li><b>The governor signs it or vetoes it.</b> The legislature decides when to send a passed bill to the governor, so a bill passed in June may not reach her desk until the fall. Once it does, she has 10 days to act, or 30 days if the legislature has gone home for the year.</li><li><b>It becomes law,</b> with a chapter number like “Chapter 540 of 2021,” the law that gave all Tier 2 members the best 3 years.</li></ol><p>Some pension changes skip these steps and go through the state budget in the spring instead, like the longevity bonus in May 2026.</p></div></details></div>
@@ -961,7 +964,7 @@ body.has-pbar .app{padding-bottom:110px}
 
 <!-- ===================== QUICK ===================== -->
 <main class="view" id="v-quick" data-title="Quick calculator · FDNY Tier 2" hidden>
-  <div class="topbar"><a class="backbtn tierhome" href="#home"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><img class="pig" src="/apple-touch-icon.png?v=3" alt="" width="24" height="24">Tier 2 home</a><a class="ver" href="/updates/">Version <b>3.57</b> (click for updates)</a></div>
+  <div class="topbar"><a class="backbtn tierhome" href="#home"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><img class="pig" src="/apple-touch-icon.png?v=3" alt="" width="24" height="24">Tier 2 home</a><a class="ver" href="/updates/">Version <b>3.58</b> (click for updates)</a></div>
   <div class="vhead"><h1>Quick calculator <span class="tierb" style="--c:var(--steel)">Tier 2</span></h1><p>Enter your final average salary and your years on the job. That's it.</p></div>
   <div class="qgrid">
     <div class="card calc qa1">
@@ -998,7 +1001,7 @@ body.has-pbar .app{padding-bottom:110px}
 
 <!-- ===================== PERSONAL ===================== -->
 <main class="view" id="v-personal" data-title="Your personal numbers · FDNY Tier 2" hidden>
-  <div class="topbar"><a class="backbtn tierhome" href="#home"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><img class="pig" src="/apple-touch-icon.png?v=3" alt="" width="24" height="24">Tier 2 home</a><a class="ver" href="/updates/">Version <b>3.57</b> (click for updates)</a></div>
+  <div class="topbar"><a class="backbtn tierhome" href="#home"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><img class="pig" src="/apple-touch-icon.png?v=3" alt="" width="24" height="24">Tier 2 home</a><a class="ver" href="/updates/">Version <b>3.58</b> (click for updates)</a></div>
   <div class="vhead"><h1>Your personal numbers <span class="tierb" style="--c:var(--steel)">Tier 2</span></h1><p>Use your real earnings to see what you'll collect, and what working longer gets you.</p></div>
   <section class="card preview" id="preview" aria-labelledby="pvh" hidden>
     <p class="pvline" id="pvh">Fill in the 3 steps below to see what your pension will be and how it changes over time. Your results show up <span class="pv-ph">after step 3</span><span class="pv-dt">on the right</span>.</p>
@@ -1139,6 +1142,7 @@ body.has-pbar .app{padding-bottom:110px}
           <div class="verbar" id="verBar" hidden><span class="vt"><span class="vcheck"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span id="verTxt"></span></span><span class="btnrow"><button type="button" class="btn ghost small" id="ssaMore">Add from SSA.gov</button><button type="button" class="btn ghost small" id="w2More">Add more</button><button type="button" class="btn ghost small" id="startOver">Start over</button></span></div>
           <div class="tierbox" id="needDates" role="alert" hidden><b>Add your dates to see your results</b><span>Your earnings are saved. Fill in your date of birth and appointment date in step 1, and your pension shows up.</span><button type="button" class="btn small" id="needGo">Go to step 1</button></div>
           <p class="tierbox lodinote" id="lodiNote" hidden><b>These numbers don’t include LODI</b><span>NYCAPS and SSA.gov both leave out LODI pay. If you were ever out on LODI, type it in the LODI box next to that year. It’s on your W-2 as LODI in box 14.</span><span>Want it done for you? <button type="button" class="linkbtn" id="lodiW2">Add your W-2s</button> (screenshots or PDFs) and LODI is counted automatically.</span></p>
+          <p class="tierbox lodinote" id="curNote" hidden><b id="curNoteH"></b><span id="curNoteT"></span><span><button type="button" class="linkbtn" id="curGo"></button></span></p>
           <button type="button" class="growbtn wstog" id="wsTog" aria-expanded="false" aria-controls="wsBox" hidden><span><b>Your earnings, year by year</b><small id="wsTogS"></small></span><span class="chev"></span></button>
           <div class="wsbox" id="impList" hidden><table class="ws"><thead><tr><th>Year</th><th>Earnings</th></tr></thead><tbody id="impRows"></tbody></table><div class="wshide" hidden><button type="button" class="btn ghost small" data-wshide>Hide earnings</button></div></div>
         </div>
@@ -1655,9 +1659,11 @@ function setupDate(pre,y0,y1,iso,onChange){
   d.addEventListener('change',()=>{const w=full();fire();after(w,false)});
   return {set};
 }
-const dobPick=setupDate('dob',1935,NOW_Y-18,ST.p.dob,v=>{ST.p.dob=v;renderP()});
-const apPick=setupDate('ap',1973,NOW_Y,ST.p.appt,v=>{ST.p.appt=v;wsKey='';renderP()});
-setupDate('eq',1960,NOW_Y,ST.p.eq,v=>{ST.p.eq=v;wsKey='';renderP()});
+/* Owner, Nov. 29, 2026: a saved slider spot stayed put when someone else's dates went in, so it sat at their age limit.
+   Changing a date now puts the slider back to its default (20 years, or today if already past 20). */
+const dobPick=setupDate('dob',1935,NOW_Y-18,ST.p.dob,v=>{if(v!==ST.p.dob)ST.p.svcSet=false;ST.p.dob=v;renderP()});
+const apPick=setupDate('ap',1973,NOW_Y,ST.p.appt,v=>{if(v!==ST.p.appt)ST.p.svcSet=false;ST.p.appt=v;wsKey='';renderP()});
+setupDate('eq',1960,NOW_Y,ST.p.eq,v=>{if(v!==ST.p.eq)ST.p.svcSet=false;ST.p.eq=v;wsKey='';renderP()});
 const eqSync=()=>{$('eqOn').checked=!!ST.p.eqOn;$('eqNo').checked=!ST.p.eqOn;$('eqBox').hidden=!ST.p.eqOn};eqSync();
 $('eqOn').addEventListener('change',()=>{ST.p.eqOn=true;eqSync();wsKey='';renderP()});
 $('eqNo').addEventListener('change',()=>{ST.p.eqOn=false;eqSync();wsKey='';renderP()});
@@ -1730,7 +1736,7 @@ document.addEventListener('change',e=>{if(e.target.closest('#eqBox .dsel')) rend
 let anchor=null;
 addEventListener('hashchange',()=>{document.body.style.minHeight=''});
 const anchorOf=t=>{if(!t.closest||!t.closest('#v-personal'))return null;
-  if(t.closest('[data-min],[data-open],#goalTog,#goalMin,#wsTog'))return null;
+  if(t.closest('[data-min],[data-open],#goalTog,#goalMin,#wsTog,#curGo'))return null;
   return t.closest('#pSlider')||t.closest('#v-personal .rankbox')||((t.type==='checkbox'||t.closest('[data-rk],.dedit,#futBtn'))?(t.closest('label')||t):null)};
 ['input','change','click'].forEach(ev=>{
   document.addEventListener(ev,e=>{const a=anchorOf(e.target);anchor=a?{el:a,top:a.getBoundingClientRect().top,h:document.documentElement.scrollHeight}:null},true);
@@ -1909,6 +1915,16 @@ const lodiOpen=new Set();
 document.addEventListener('click',e=>{if(e.target.closest('#lodiW2')) $('w2File').click()});
 document.addEventListener('click',e=>{if(e.target.id==='futBtn'){showFut=!showFut;renderP()}});
 let anyCut=false;
+/* Owner, Nov. 29, 2026: an import only has finished years, so the current year quietly repeated last year's pay.
+   Until it's typed in, its row is red and a red note under the verified bar says so. */
+function curMiss(){const p=ST.p,a=pDates().appt;return impMode(p.mode)&&Object.keys(p.imported).length>0&&!(known()[NOW_Y]>0)&&!!a&&a.getFullYear()<=NOW_Y}
+function curNote(c){const on=curMiss()&&$('impReview').hidden,el=$('curNote');el.hidden=!on;if(!on)return;
+  const k=known(),ly=Object.keys(k).map(Number).filter(y=>y<NOW_Y&&k[y]>0).sort((a,b)=>b-a)[0];
+  $('curNoteH').textContent=`${NOW_Y} isn’t in your import`;
+  $('curNoteT').textContent=`Your import only has finished years. Until you type in ${NOW_Y}, it counts as the same pay as `+(ly!=null?`${ly} (${usd(k[ly]+adjOf(ly))})`:'your last year')+`. Type what you expect to make for all of ${NOW_Y}.`;
+  const g=$('curGo');g.textContent=`Type in ${NOW_Y}`;g.hidden=!c.ok}
+document.addEventListener('click',e=>{if(!e.target.closest('#curGo'))return;wsOpen=true;renderP();
+  const i=$('e-'+NOW_Y);if(i){i.scrollIntoView({block:'center'});i.focus({preventScroll:true})}});
 function renderWorksheet(c,m,you){
   const p=ST.p,retY=you.retDate.getFullYear(),firstY=you.first;
   /* Rows follow the slider (owner, Nov. 9, 2026): through the year you retire if any of it counts (or it's this year), else the year before. */
@@ -1964,6 +1980,7 @@ function renderWorksheet(c,m,you){
     if((fsP||a20P)&&!(v>0)){tag='Needed: type this year';orange=true}
     else if(v>0&&v<5000&&kind[y]!=='est'&&y!==c.appt.getFullYear()){tag='Looks low: type the whole year';orange=true}
     const t=$('t-'+y);t.textContent=tag;t.className='tg'+(orange?' orange':'');
+    if(y===NOW_Y&&curMiss()){row.classList.add('curmiss');t.textContent='Not in your import: type it in';t.className='tg red'}
     if(inp&&document.activeElement!==inp) inp.placeholder=kind[y]==='est'?commas(v):'';
     const parts=[];
     if(fsP&&v>0) parts.push(`<span class="cnt">${usd(fsP)}</span><span class="cutl">${you.useBest?'best 3':'final average salary'}</span>`+((you.capBy[y]||0)>0.5?`<span class="cut">${usd(you.capBy[y])} doesn’t count (20% limit)</span>`:''));
@@ -2066,7 +2083,7 @@ function renderP(){
   } else $('wsBox').hidden=false;
   /* After an import is locked in, the earnings table folds away behind a button. */
   const folded=impMode(p.mode)&&hasImp&&$('impReview').hidden;
-  $('wsTog').hidden=!folded;
+  $('wsTog').hidden=!folded;curNote(c);
   $('impList').hidden=!(folded&&wsOpen&&!c.ok);
   if(folded&&!c.ok) $('impRows').innerHTML=Object.keys(p.imported).map(Number).sort((a,b)=>a-b).map(y=>{const l=ST.p.lodi[y]||0,b=ST.p.onetime[y]||0,tx=l||b?`Wages ${usd(p.imported[y])}${l?` + LODI ${usd(l)}`:''}${b?` − HWB ${usd(b)}`:''}`:'';return `<tr><td>${y}</td><td>${usd(p.imported[y]+adjOf(y))}</td></tr>${tx?`<tr class="adjr"><td colspan="2">${tx}</td></tr>`:''}`}).join('');$('wsTog').setAttribute('aria-expanded',wsOpen);
   $('wsTogS').textContent=wsOpen?'Tap to hide':c.ok?'Tap to see which years count':'Tap to see your numbers';
