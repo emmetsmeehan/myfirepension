@@ -35,3 +35,11 @@ img.pig{width:24px;height:24px;border-radius:5px;flex:none;display:block;margin-
 .qgroup{display:grid;gap:10px;margin-top:6px}
 .qgroup>h2{font-size:21px}
 .qgroup>.hint{margin:0}
+
+/* "About this site" (owner, Nov. 29, 2026): a red copy of the Version drop-down, under the intro on the three home pages. */
+.aboutwrap{position:relative;margin-top:12px}
+.news.about summary{border-color:var(--accent);color:var(--accent)}
+.news.about summary:focus-visible{outline-color:var(--accent)}
+.news.about .newsbody{border-color:var(--accent);padding:14px 16px 12px}
+.news.about .newsbody p{margin:0 0 10px;font-size:15.5px;line-height:1.45;color:var(--ink)}
+.news.about .newsbody p.abyl{margin:0;font-weight:700;color:var(--ink)}

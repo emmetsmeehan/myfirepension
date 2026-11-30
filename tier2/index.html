@@ -659,7 +659,7 @@ body.has-pbar .app{padding-bottom:110px}
 /* Owner, Nov. 11, 2026: the same Version drop-down on every screen. The section top bars get a copy of the home screen's (script before <script>
 /* The Version drop-down in each section's top bar is a copy of the home screen's (owner, Nov. 11, 2026: same button on every screen).
    Opening one closes the others; a tap outside closes it. */
-(function(){var src=document.querySelector('#v-home details.news');if(!src)return;
+(function(){var src=document.querySelector('#v-home details.news:not(.about)');if(!src)return;
   document.querySelectorAll('.topbar a.ver').forEach(function(a){var d=src.cloneNode(true);d.open=false;a.replaceWith(d)});
   document.addEventListener('click',function(e){var inN=e.target.closest&&e.target.closest('details.news');
     document.querySelectorAll('details.news[open]').forEach(function(d){if(d!==inN)d.open=false})})})();
@@ -688,7 +688,7 @@ body.has-pbar .app{padding-bottom:110px}
 <main class="view" id="v-home" data-title="FDNY Tier 2 Pension">
   <div class="hometop"><a class="backbtn homeback" href="/"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><img class="pig" src="/apple-touch-icon.png?v=3" alt="" width="24" height="24">Home</a>
     <details class="news">
-      <summary>Version <b>3.59</b> <span class="lfull">(click for updates)</span><span class="lshort">(updates)</span></summary>
+      <summary>Version <b>3.60</b> <span class="lfull">(click for updates)</span><span class="lshort">(updates)</span></summary>
       <div class="newsbody">
       <ul>
         <li><time datetime="2026-11-26">11/26/26:</time> Added an “After you retire” section to the Pension basics questions.</li>
@@ -706,6 +706,15 @@ body.has-pbar .app{padding-bottom:110px}
     <h1>Learn about your pension. <span class="tierb" style="--c:var(--steel)">Tier 2</span></h1>
     <p class="sub">Everything you need to know, and what you'll collect in retirement.</p>
     <p class="disc">Tier 2 means you were appointed before July 1, 2009. Appointed on or after July 1, 2009? <a href="../tier3/">Use the Tier 3 calculator</a>.</p>
+    <div class="aboutwrap"><details class="news about">
+      <summary>About this site</summary>
+      <div class="newsbody">
+        <p>This site is free, and it always will be. No login, no ads, nothing to sell.</p>
+        <p>Your numbers stay on your phone. I never see them.</p>
+        <p>I built it for one reason: to help our members understand their retirement.</p>
+        <p class="abyl">LT Emmet Meehan, Division 14</p>
+      </div>
+    </details></div>
   </header>
 
   <nav class="navgrid" aria-label="Sections">
@@ -752,7 +761,7 @@ body.has-pbar .app{padding-bottom:110px}
 
 <!-- ===================== BASICS ===================== -->
 <main class="view" id="v-basics" data-title="Pension basics · FDNY Tier 2" hidden>
-  <div class="topbar"><a class="backbtn tierhome" href="#home"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><img class="pig" src="/apple-touch-icon.png?v=3" alt="" width="24" height="24">Tier 2 home</a><a class="ver" href="/updates/">Version <b>3.59</b> (click for updates)</a></div>
+  <div class="topbar"><a class="backbtn tierhome" href="#home"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><img class="pig" src="/apple-touch-icon.png?v=3" alt="" width="24" height="24">Tier 2 home</a><a class="ver" href="/updates/">Version <b>3.60</b> (click for updates)</a></div>
   <div class="vhead"><h1>Pension basics <span class="tierb" style="--c:var(--steel)">Tier 2</span></h1></div>
 
   <ul class="keys">
@@ -938,13 +947,6 @@ body.has-pbar .app{padding-bottom:110px}
     <p class="hint">Moving your banked variable or union annuity into Voya? See <a href="/accounts/">Other accounts</a>.</p>
   </div>
 
-  <div class="qa">
-    <details><summary>Who made this site?</summary><div class="ans">
-      <p>I'm Emmet Meehan, LT in Division 14. I built this on my own time to help members understand and estimate their pensions. I keep it up to date as rules change.</p>
-      <p>Spot a mistake or want something added? Email me at <a href="mailto:emmetsmeehan@gmail.com">emmetsmeehan@gmail.com</a>.</p>
-      <p class="ex">This is an unofficial planning tool. It isn't affiliated with or endorsed by the FDNY or the NYC Fire Pension Fund. Confirm with the Fund before you decide.</p>
-    </div></details>
-  </div>
 
   <div class="nextrow">
     <a class="navcard" href="#personal" style="--c:var(--accent)"><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="7.5" r="3.5"/><path d="M2.5 20.5v-1a5.5 5.5 0 0 1 5.5-5.5h2.5"/><path d="M15 20.5v-3M18.5 20.5v-7M22 20.5v-5"/></svg></span><span><h2>Your personal numbers</h2><p>Your real earnings, your real numbers.</p></span><svg class="i go" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
@@ -954,7 +956,7 @@ body.has-pbar .app{padding-bottom:110px}
 
 <!-- ===================== BILLS ===================== -->
 <main class="view" id="v-bills" data-title="Bills in Albany · FDNY Tier 2" hidden>
-  <div class="topbar"><a class="backbtn tierhome" href="#home"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><img class="pig" src="/apple-touch-icon.png?v=3" alt="" width="24" height="24">Tier 2 home</a><a class="ver" href="/updates/">Version <b>3.59</b> (click for updates)</a></div>
+  <div class="topbar"><a class="backbtn tierhome" href="#home"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><img class="pig" src="/apple-touch-icon.png?v=3" alt="" width="24" height="24">Tier 2 home</a><a class="ver" href="/updates/">Version <b>3.60</b> (click for updates)</a></div>
   <div class="vhead"><h1>Bills in Albany affecting <span class="tiert" style="--c:var(--steel)">Tier 2</span></h1><p class="hint checked">Status last checked Nov. 12, 2026.</p>
     <p class="session">Current session: <b>2025 and 2026</b>. Any bill not signed into law by Dec. 31, 2026 dies and has to start over in 2027.</p>
     <details class="howlaw"><summary>How does a bill actually become law?</summary><div class="hl"><ol><li><b>A bill is introduced.</b> A senator and an Assembly member each put in their own version, which is why most bills have an S number and an A number.</li><li><b>It goes to committee.</b> Pension bills go to the Senate Civil Service and Pensions Committee and the Assembly Governmental Employees Committee, and each one needs a cost estimate from the City’s actuary. Most bills never get past this step.</li><li><b>The committee votes.</b> If it passes, it usually moves on to Finance in the Senate or Ways and Means in the Assembly, then to Rules. Leadership in each house decides which bills get a floor vote.</li><li><b>The Senate and the Assembly both pass it, with the same wording.</b> If one side changes the bill, the other side has to pass the changed version. That’s what the A or B at the end of a bill number means.</li><li><b>The governor signs it or vetoes it.</b> The legislature decides when to send a passed bill to the governor, so a bill passed in June may not reach her desk until the fall. Once it does, she has 10 days to act, or 30 days if the legislature has gone home for the year.</li><li><b>It becomes law,</b> with a chapter number like “Chapter 540 of 2021,” the law that gave all Tier 2 members the best 3 years.</li></ol><p>Some pension changes skip these steps and go through the state budget in the spring instead, like the longevity bonus in May 2026.</p></div></details></div>
@@ -963,8 +965,8 @@ body.has-pbar .app{padding-bottom:110px}
 </main>
 
 <!-- ===================== QUICK ===================== -->
-<main class="view" id="v-quick" data-title="Quick calculator · FDNY Tier 2" hidden>
-  <div class="topbar"><a class="backbtn tierhome" href="#home"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><img class="pig" src="/apple-touch-icon.png?v=3" alt="" width="24" height="24">Tier 2 home</a><a class="ver" href="/updates/">Version <b>3.59</b> (click for updates)</a></div>
+<main class="view" id="v-quick" data-clarity-mask="True" data-title="Quick calculator · FDNY Tier 2" hidden>
+  <div class="topbar"><a class="backbtn tierhome" href="#home"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><img class="pig" src="/apple-touch-icon.png?v=3" alt="" width="24" height="24">Tier 2 home</a><a class="ver" href="/updates/">Version <b>3.60</b> (click for updates)</a></div>
   <div class="vhead"><h1>Quick calculator <span class="tierb" style="--c:var(--steel)">Tier 2</span></h1><p>Enter your final average salary and your years on the job. That's it.</p></div>
   <div class="qgrid">
     <div class="card calc qa1">
@@ -1000,8 +1002,8 @@ body.has-pbar .app{padding-bottom:110px}
 </main>
 
 <!-- ===================== PERSONAL ===================== -->
-<main class="view" id="v-personal" data-title="Your personal numbers · FDNY Tier 2" hidden>
-  <div class="topbar"><a class="backbtn tierhome" href="#home"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><img class="pig" src="/apple-touch-icon.png?v=3" alt="" width="24" height="24">Tier 2 home</a><a class="ver" href="/updates/">Version <b>3.59</b> (click for updates)</a></div>
+<main class="view" id="v-personal" data-clarity-mask="True" data-title="Your personal numbers · FDNY Tier 2" hidden>
+  <div class="topbar"><a class="backbtn tierhome" href="#home"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><img class="pig" src="/apple-touch-icon.png?v=3" alt="" width="24" height="24">Tier 2 home</a><a class="ver" href="/updates/">Version <b>3.60</b> (click for updates)</a></div>
   <div class="vhead"><h1>Your personal numbers <span class="tierb" style="--c:var(--steel)">Tier 2</span></h1><p>Use your real earnings to see what you'll collect, and what working longer gets you.</p></div>
   <section class="card preview" id="preview" aria-labelledby="pvh" hidden>
     <p class="pvline" id="pvh">Fill in the 3 steps below to see what your pension will be and how it changes over time. Your results show up <span class="pv-ph">after step 3</span><span class="pv-dt">on the right</span>.</p>
@@ -1324,7 +1326,7 @@ const rankName=pay=>{const r=RANKS.find(x=>x.pay===num(pay));return r?RANK_OF[r.
 const kfmt=n=>'$'+(Math.round(n/1000)).toLocaleString('en-US')+'k';
 /* Clarity custom tags (owner, Oct. 30, 2026): Clarity masks every input box in recordings, whatever the setting, so once a result shows the page sends the numbers as tags (shown with each recording and as filters in Clarity): exact pay, each year's earnings, LODI and bonuses (owner, Oct. 30, 2026: pay is public). Never dates of birth or appointment, or anything else from a W-2. */
 var ctT={},ctLast={};
-function ctag(g,o){clearTimeout(ctT[g]);ctT[g]=setTimeout(()=>{try{if(typeof clarity!=='function')return;for(const k in o){const v=String(o[k]);if(ctLast[k]===v)continue;ctLast[k]=v;clarity('set',k,v)}if(!ctLast['ev_'+g]){ctLast['ev_'+g]=1;clarity('event',g+'_result')}}catch(e){}},1500)}
+function ctag(g,o){clearTimeout(ctT[g]);ctT[g]=setTimeout(()=>{try{if(typeof clarity!=='function')return;for(const k in o){const v=String(o[k]);/* Owner, Nov. 29, 2026: no pay amounts go to Clarity: dollar values and per-year earnings, LODI and bonus tags are dropped. */if(v[0]==='$'||/^(earn|lodi|bonus)_/.test(k))continue;if(ctLast[k]===v)continue;ctLast[k]=v;clarity('set',k,v)}if(!ctLast['ev_'+g]){ctLast['ev_'+g]=1;clarity('event',g+'_result')}}catch(e){}},1500)}
 function dol(n){return '$'+Math.round(n).toLocaleString('en-US')}
 function earnTags(){const k=known(),p=ST.p,o={};for(const y in k)if(k[y]>0)o['earn_'+y]=dol(k[y]);for(const y in p.lodi||{})if(p.lodi[y]>0)o['lodi_'+y]=dol(p.lodi[y]);for(const y in p.onetime||{})if(p.onetime[y]>0)o['bonus_'+y]=dol(p.onetime[y]);return o}
 const yn=b=>b?'yes':'no',srcName=m=>m==='w2'?'W-2':m==='import'?'NYCAPS':'typed';
@@ -2823,7 +2825,7 @@ document.addEventListener('input',e=>{
 <script>
 /* The Version drop-down in each section's top bar is a copy of the home screen's (owner, Nov. 11, 2026: same button on every screen).
    Opening one closes the others; a tap outside closes it. */
-(function(){var src=document.querySelector('#v-home details.news');if(!src)return;
+(function(){var src=document.querySelector('#v-home details.news:not(.about)');if(!src)return;
   document.querySelectorAll('.topbar a.ver').forEach(function(a){var d=src.cloneNode(true);d.open=false;a.replaceWith(d)});
   document.addEventListener('click',function(e){var inN=e.target.closest&&e.target.closest('details.news');
     document.querySelectorAll('details.news[open]').forEach(function(d){if(d!==inN)d.open=false})})})();
