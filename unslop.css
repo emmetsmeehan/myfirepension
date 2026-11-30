@@ -55,7 +55,7 @@ img.pig{width:24px;height:24px;border-radius:5px;flex:none;display:block;margin-
 /* A small note that drops from the button itself, right-aligned to it (owner, Nov. 29, 2026), not the full-width updates panel. */
 .news.about .newsbody{border-color:var(--accent);padding:12px 14px 2px;left:auto;right:0;width:min(300px,calc(100vw - 32px))}
 .news.about .newsbody p{margin:0 0 10px;font-size:15.5px;line-height:1.45;color:var(--ink)}
-/* Root chooser on phones and tablets (owner, Nov. 29, 2026, from his iPhone): logo, Version and About sit side by side at the
-   left of the top row (no gap after the logo), About always reads "About this site", and the headline runs full width below. */
-@media (max-width:900px){.hometop:has(>img.logo){justify-content:flex-start}.hometop:has(>img.logo)>details.news:not(.about){margin-left:0}.hometop:has(>img.logo) .news.about .alng{display:inline!important}}
+/* Root chooser on phones and tablets (owner, Nov. 29, 2026, from his iPhone): logo at the left, Version and About at the right
+   of the top row (owner changed his mind on left-aligning them), About always reads "About this site", and the headline runs full width below. */
+@media (max-width:900px){.hometop:has(>img.logo) .news.about .alng{display:inline!important}}
 @media (min-width:386px) and (max-width:480px){.hometop:has(>img.logo) .news:not(.about) summary{font-size:13px!important;gap:6px!important;padding:0 11px!important;margin:0}.hometop:has(>img.logo) .news:not(.about) summary b{margin-right:0}.hometop:has(>img.logo) .news:not(.about) summary b::before{content:none}}
