@@ -9,6 +9,9 @@ const v = process.argv[2] || `${m[1]}.${String(+m[2] + 1).padStart(m[2].length, 
 writeFileSync(vf, t.replace(m[0], `SITE_VERSION = "${v}"`));
 for (const f of ['index.html', 'tier2/index.html', 'tier3/index.html', 'updates/index.html', 'suggest/index.html', 'privacy/index.html', 'accounts/index.html', '404.html', 'w2guide/index.html']) {
   const h = readFileSync(root + f, 'utf8');
-  writeFileSync(root + f, h.replace(/(Version <b>)[\d.]+(<\/b>)/g, `$1${v}$2`));
+  // The shared files carry the version too (owner, Nov. 29, 2026: phones kept an old cached unslop.css, so the new red
+  // "About this site" button showed in the Version button's gold).
+  writeFileSync(root + f, h.replace(/(Version <b>)[\d.]+(<\/b>)/g, `$1${v}$2`)
+    .replace(/(["'])\/(unslop\.css|unfold\.js)(\?v=[\d.]+)?\1/g, `$1/$2?v=${v}$1`));
 }
 console.log('Version ' + v);
