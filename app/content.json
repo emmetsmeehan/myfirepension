@@ -1,6 +1,6 @@
 {
  "format": 1,
- "siteVersion": "3.59",
+ "siteVersion": "3.60",
  "tier2": {
   "basics": {
    "title": "Pension basics",
@@ -452,20 +452,6 @@
       },
       {
        "p": "The Fund checks. Retirees who got this wrong have had to pay back years of pension. Call the Fund before you take any public job in New York."
-      }
-     ]
-    },
-    {
-     "q": "Who made this site?",
-     "a": [
-      {
-       "p": "I'm Emmet Meehan, LT in Division 14. I built this on my own time to help members understand and estimate their pensions. I keep it up to date as rules change."
-      },
-      {
-       "p": "Spot a mistake or want something added? Email me at [emmetsmeehan@gmail.com](mailto:emmetsmeehan@gmail.com)."
-      },
-      {
-       "ex": "This is an unofficial planning tool. It isn't affiliated with or endorsed by the FDNY or the NYC Fire Pension Fund. Confirm with the Fund before you decide."
       }
      ]
     }
@@ -926,20 +912,6 @@
       },
       {
        "p": "The Fund checks. Retirees who got this wrong have had to pay back years of pension. Call the Fund before you take any public job in New York."
-      }
-     ]
-    },
-    {
-     "q": "Who made this site?",
-     "a": [
-      {
-       "p": "I'm Emmet Meehan, LT in Division 14. I built this on my own time to help members understand and estimate their pensions. I keep it up to date as rules change."
-      },
-      {
-       "p": "Spot a mistake or want something added? Email me at [emmetsmeehan@gmail.com](mailto:emmetsmeehan@gmail.com)."
-      },
-      {
-       "ex": "This is an unofficial planning tool. It isn't affiliated with or endorsed by the FDNY or the NYC Fire Pension Fund. Confirm with the Fund before you decide."
       }
      ]
     }
