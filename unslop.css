@@ -51,6 +51,7 @@ img.pig{width:24px;height:24px;border-radius:5px;flex:none;display:block;margin-
 @media (max-width:900px){.hometop:has(>img.logo){flex-wrap:wrap;row-gap:12px}.hometop>img.logo{width:44px;margin:0}.hometop:has(>img.logo)>h1{order:3;flex-basis:100%}.hometop:has(>img.logo)>details.news{margin-top:4px}}
 .news.about summary{border-color:var(--accent);color:var(--accent)}
 .news.about summary:focus-visible{outline-color:var(--accent)}
-.news.about .newsbody{border-color:var(--accent);padding:14px 16px 12px}
+.news.about{position:relative}
+/* A small note that drops from the button itself, right-aligned to it (owner, Nov. 29, 2026), not the full-width updates panel. */
+.news.about .newsbody{border-color:var(--accent);padding:12px 14px 2px;left:auto;right:0;width:min(300px,calc(100vw - 32px))}
 .news.about .newsbody p{margin:0 0 10px;font-size:15.5px;line-height:1.45;color:var(--ink)}
-.news.about .newsbody p.abyl{margin:0;font-weight:700;color:var(--ink)}
