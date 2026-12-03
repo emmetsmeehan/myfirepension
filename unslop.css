@@ -59,3 +59,17 @@ img.pig{width:24px;height:24px;border-radius:5px;flex:none;display:block;margin-
    of the top row (owner changed his mind on left-aligning them), About always reads "About this site", and the headline runs full width below. */
 @media (max-width:900px){.hometop:has(>img.logo) .news.about .alng{display:inline!important}}
 @media (min-width:386px) and (max-width:480px){.hometop:has(>img.logo) .news:not(.about) summary{font-size:13px!important;gap:6px!important;padding:0 11px!important;margin:0}.hometop:has(>img.logo) .news:not(.about) summary b{margin-right:0}.hometop:has(>img.logo) .news:not(.about) summary b::before{content:none}}
+
+/* iPhone app banner at the top of every page (owner, Dec. 3, 2026). Closing it hides it on that device (localStorage
+   "mfp-appbanner-off"); not shown on Android. */
+.appbanner{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--surface);border-bottom:1px solid var(--line);font-family:var(--body)}
+.appbanner img{width:36px;height:36px;border-radius:8px;flex:none}
+.appbanner .abtxt{display:flex;flex-direction:column;line-height:1.2;min-width:0;flex:1}
+.appbanner .abtxt b{font-size:15px;color:var(--ink)}
+.appbanner .abtxt span{font-size:13px;color:var(--muted)}
+.appbanner .abget{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:6px;background:var(--accent);color:var(--surface);font-weight:700;font-size:15px;text-decoration:none}
+.appbanner .abx{flex:none;width:36px;height:36px;border:0;background:none;color:var(--muted);font-size:24px;line-height:1;cursor:pointer;padding:0}
+@media (min-width:700px){.appbanner{justify-content:center}.appbanner .abtxt{flex:none;flex-direction:row;gap:8px;align-items:baseline}}
+.appbanner .abtxt b span{font-size:inherit;color:inherit}
+.appbanner .abs{display:none}
+@media (max-width:480px){.appbanner .abl{display:none}.appbanner .abs{display:inline}}
